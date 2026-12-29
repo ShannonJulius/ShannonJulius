@@ -912,14 +912,14 @@ footer .fd{
     <div class="form-wrap">
       <form id="rsvpForm" novalidate>
         <div class="fld" id="f-name">
-          <label for="gName">Full name</label>
-          <input type="text" id="gName" name="name" autocomplete="name" placeholder="As it appears on your invitation">
+          <label for="Name">Full name</label>
+          <input type="text" id="Name" name="name" autocomplete="name" placeholder="As it appears on your invitation">
           <p class="err">Please tell us your name.</p>
         </div>
 
         <div class="fld" id="f-mail">
-          <label for="gMail">Email <span class="opt">(optional)</span></label>
-          <input type="email" id="gMail" name="email" autocomplete="email" inputmode="email" placeholder="Only if you would like us to reply">
+          <label for="Email">Email <span class="opt">(optional)</span></label>
+          <input type="email" id="Email" name="email" autocomplete="email" inputmode="email" placeholder="Only if you would like us to reply">
           <p class="err">That email does not look right. Leave it blank if you would rather not share it.</p>
         </div>
 
@@ -935,8 +935,8 @@ footer .fd{
         <div class="conditional" id="extra">
           <div class="fld" id="f-count">
             <label for="gCount">How many of you are coming?</label>
-            <input type="number" id="gCount" name="count" min="1" max="10" step="1" inputmode="numeric" placeholder="1">
-            <p class="err">Please enter a number between 1 and 10.</p>
+            <input type="number" id="Number" name="count" min="1" max="5" step="1" inputmode="numeric" placeholder="1">
+            <p class="err">Please enter a number between 1 and 5.</p>
           </div>
 
           <div class="fld">
@@ -945,8 +945,7 @@ footer .fd{
           </div>
         </div>
 
-        <button type="submit" class="send">Send our reply</button>
-        <p class="by">Your email app will open with the reply ready to send.</p>
+        <button type="submit" id="rsvp-submit" class="send">Send our reply</button>
       </form>
 
       <div class="done" id="done" role="status" aria-live="polite">
@@ -1349,6 +1348,40 @@ footer .fd{
   }, { passive:true });
 
   /* ---------- rsvp ---------- */
+
+  (() => {
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7JEMiLL77FJqyy5rFsgJpEmA8UWB4LKxbMLtaPBhMJCiRHetaB5xo4AdeNPitidua/exec';
+    const form = document.getElementById('rsvpForm');
+    const statusEl = document.getElementById('rsvp-status');
+    const submitBtn = document.getElementById('rsvp-submit');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (form.website.value) return;
+
+      submitBtn.disabled = true;
+      statusEl.textContent = 'Sending RSVP...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          body: new FormData(form)
+        });
+
+        if (!res.ok) throw new Error('Network error');
+
+        statusEl.textContent = 'Thank you! Your RSVP has been recorded.';
+        form.reset();
+      } catch (err) {
+        statusEl.textContent = 'Something went wrong. Please try again.';
+        console.error(err);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  })();
+
+
   var form = document.getElementById("rsvpForm");
   var doneBox = document.getElementById("done");
   var doneMsg = document.getElementById("doneMsg");
@@ -1375,54 +1408,6 @@ footer .fd{
   clearOnInput("f-mail", document.getElementById("gMail"));
   clearOnInput("f-count", document.getElementById("gCount"));
 
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-
-    var name = document.getElementById("gName").value.trim();
-    var mail = document.getElementById("gMail").value.trim();
-    var cnt  = document.getElementById("gCount").value.trim();
-    var diet = document.getElementById("gDiet").value.trim();
-
-    // email is optional: only validate the format when something was typed
-    var okMail = mail === "" || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail);
-    var okCount = attending !== "yes" || (cnt === "" || (Number(cnt) >= 1 && Number(cnt) <= 10));
-
-    flag("f-name", !name);
-    flag("f-mail", !okMail);
-    flag("f-att", !attending);
-    flag("f-count", !okCount);
-
-    var firstBad = form.querySelector(".fld.bad");
-    if (firstBad){
-      firstBad.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"center" });
-      var fi = firstBad.querySelector("input, textarea");
-      if (fi) fi.focus({ preventScroll:true });
-      return;
-    }
-
-    var label = attending === "yes" ? "Joyfully accepts" : "Regretfully declines";
-    var lines = ["Name: " + name];
-    if (mail) lines.push("Email: " + mail);
-    lines.push("Attending: " + label);
-    if (attending === "yes"){
-      lines.push("Number attending: " + (cnt || "1"));
-      if (diet) lines.push("Dietary requirements: " + diet);
-    }
-
-    var href = "mailto:lavelldharry@gmail.com"
-      + "?cc=" + encodeURIComponent("shannonwindy@gmail.com")
-      + "&subject=" + encodeURIComponent("RSVP: " + name + " - " + label)
-      + "&body=" + encodeURIComponent(lines.join("\n"));
-
-    window.location.href = href;
-
-    doneMsg.textContent = attending === "yes"
-      ? "Your email app should now be open with your reply ready to send. Hit send and we will see you on the seventh."
-      : "Your email app should now be open with your note ready to send. Thank you for letting us know, we will miss you.";
-    form.style.display = "none";
-    doneBox.classList.add("show");
-    doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"center" });
-  });
 
   againBtn.addEventListener("click", function(){
     form.reset();
