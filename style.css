@@ -1465,4 +1465,20 @@
         opacity: 1 !important;
         transform: none !important;
       }
+      .rv {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .hero-names .char,
+      .hero-amp,
+      .hero-meta,
+      .hero-cue {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .nav {
+        transform: none !important;
+      }
     }
