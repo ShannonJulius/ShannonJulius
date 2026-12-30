@@ -944,7 +944,7 @@ footer .fd{
 
           <div class="fld">
             <label for="gDiet">Any dietary requirements? <span style="text-transform:none; letter-spacing:0; color:var(--muted);">(optional)</span></label>
-            <input type="text" id="Diet" name="diet" placeholder="Allergies, vegetarian, halaal and so on">
+            <input type="text" id="Diet" name="Diet" placeholder="Allergies, vegetarian, halaal or none">
           </div>
         </div>
 
@@ -1379,11 +1379,7 @@ if (!rsvpInput.value) {
   statusEl.textContent = "Please fill in all fields.";
   return;
 }
-
-
 }
-
-
       submitBtn.disabled = true;
       statusEl.textContent = 'Sending RSVP...';
 
