@@ -350,7 +350,6 @@
     const rsvpInput = document.getElementById('rsvpResponse');
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7JEMiLL77FJqyy5rFsgJpEmA8UWB4LKxbMLtaPBhMJCiRHetaB5xo4AdeNPitidua/exec';
     const form = document.getElementById('rsvpForm');
-    const doneMsg = document.getElementById('doneMsg');
     const submitBtn = document.getElementById('rsvp-submit');
     var againBtn = document.getElementById("againBtn");
     var extra = document.getElementById("extra");
@@ -366,16 +365,16 @@
     });
 
     (() => {
-
+const doneMsg = document.getElementById('doneMsg');
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (form.website.value) return;
-            
-                if (!rsvpInput.value) {
-                    doneMsg.textContent = "Please fill in all fields.";
-                    return;
-                }
-            
+
+            if (!rsvpInput.value) {
+                doneMsg.textContent = "Please fill in all fields.";
+                return;
+            }
+
             submitBtn.disabled = true;
             doneMsg.textContent = 'Sending RSVP...';
 
@@ -389,22 +388,20 @@
 
                 doneMsg.textContent = 'Thank you! Your RSVP has been recorded.';
                 form.style.display = "none";
-        doneBox.classList.add("show");
-        doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+                doneBox.classList.add("show");
+                doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
                 form.reset();
             } catch (err) {
                 doneMsg.textContent = 'Something went wrong. Please try again.';
                 form.style.display = "none";
-        doneBox.classList.add("show");
-        doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+                doneBox.classList.add("show");
+                doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
                 console.error(err);
             } finally {
                 submitBtn.disabled = false;
             }
         });
     })();
-
-  
 
     var choiceBtns = Array.prototype.slice.call(form.querySelectorAll(".choice button"));
     choiceBtns.forEach(function (b) {
@@ -437,5 +434,5 @@
         form.style.display = "";
         form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     });
-    
+
 })();
