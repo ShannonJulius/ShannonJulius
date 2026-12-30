@@ -1374,6 +1374,11 @@ choiceButtons.forEach((btn) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (form.website.value) return;
+      if (!rsvpInput.value) {
+  statusMsg.textContent = "Please select whether you will attend.";
+  return;
+}
+
 
       submitBtn.disabled = true;
       statusEl.textContent = 'Sending RSVP...';
@@ -1405,15 +1410,6 @@ choiceButtons.forEach((btn) => {
   var extra = document.getElementById("extra");
   var attending = null;
 
-  var choiceBtns = Array.prototype.slice.call(form.querySelectorAll(".choice button"));
-  choiceBtns.forEach(function(b){
-    b.addEventListener("click", function(){
-      attending = b.getAttribute("data-v");
-      choiceBtns.forEach(function(o){ o.setAttribute("aria-pressed", String(o === b)); });
-      document.getElementById("f-att").classList.remove("bad");
-      extra.classList.toggle("on", attending === "yes");
-    });
-  });
 
   function flag(id, on){ document.getElementById(id).classList.toggle("bad", !!on); }
 
@@ -1423,6 +1419,8 @@ choiceButtons.forEach((btn) => {
   clearOnInput("f-name", document.getElementById("Name"));
   clearOnInput("f-mail", document.getElementById("Email"));
   clearOnInput("f-count", document.getElementById("Number"));
+  clearOnInput("f-count", document.getElementById("rsvpResponse"));
+  clearOnInput("f-count", document.getElementById("Diet"));
 
 
   againBtn.addEventListener("click", function(){
