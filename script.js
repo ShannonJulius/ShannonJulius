@@ -436,5 +436,14 @@
         form.style.display = "";
         form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     });
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        doneMsg.textContent = attending === "yes"
+            ? "Thank you for your reply. We will see you on 7 October 2027."
+            : "Thank you for letting us know, we will miss you.";
+        form.style.display = "none";
+        doneBox.classList.add("show");
+        doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    });
 
 })();
