@@ -928,8 +928,9 @@ footer .fd{
         <div class="fld" id="f-att">
           <label id="attLabel">Will you be joining us?</label>
           <div class="choice" role="group" aria-labelledby="attLabel">
-            <button id="RSVP Response" name="RSVP Response" type="button" data-v="yes" aria-pressed="false">Joyfully accept</button>
-            <button id="RSVP Response" name="RSVP Response" type="button" data-v="no" aria-pressed="false">Regretfully decline</button>
+            <button type="button" data-v="yes" aria-pressed="false">Joyfully accept</button>
+            <button type="button" data-v="no" aria-pressed="false">Regretfully decline</button>
+            <input type="hidden" id="rsvpResponse" name="RSVP Response" value="" required>
           </div>
           <p class="err">Please choose one.</p>
         </div>
@@ -1350,6 +1351,19 @@ footer .fd{
   }, { passive:true });
 
   /* ---------- rsvp ---------- */
+
+  const choiceButtons = document.querySelectorAll('.choice button');
+const rsvpInput = document.getElementById('rsvpResponse');
+
+choiceButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    rsvpInput.value = btn.dataset.v;
+
+    choiceButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+    btn.setAttribute('aria-pressed', 'true');
+  });
+});
+
 
   (() => {
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7JEMiLL77FJqyy5rFsgJpEmA8UWB4LKxbMLtaPBhMJCiRHetaB5xo4AdeNPitidua/exec';
