@@ -348,6 +348,13 @@
 
     const choiceButtons = document.querySelectorAll('.choice button');
     const rsvpInput = document.getElementById('rsvpResponse');
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7JEMiLL77FJqyy5rFsgJpEmA8UWB4LKxbMLtaPBhMJCiRHetaB5xo4AdeNPitidua/exec';
+    const form = document.getElementById('rsvpForm');
+    const doneMsg = document.getElementById('doneMsg');
+    const submitBtn = document.getElementById('rsvp-submit');
+    var againBtn = document.getElementById("againBtn");
+    var extra = document.getElementById("extra");
+    var attending = null;
 
     choiceButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -358,24 +365,26 @@
         });
     });
 
-
     (() => {
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7JEMiLL77FJqyy5rFsgJpEmA8UWB4LKxbMLtaPBhMJCiRHetaB5xo4AdeNPitidua/exec';
-        const form = document.getElementById('rsvpForm');
-        const statusEl = document.getElementById('doneMsg');
-        const submitBtn = document.getElementById('rsvp-submit');
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (form.website.value) return;
+            doneMsg.textContent = rsvpInput === "yes"
+            ? "Thank you for your reply. We will see you on 7 October 2027."
+            : "Thank you for letting us know, we will miss you.";
+        form.style.display = "none";
+        doneBox.classList.add("show");
+        doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+
             if (!rsvpInput.value) {
                 if (!rsvpInput.value) {
-                    statusEl.textContent = "Please fill in all fields.";
+                    doneMsg.textContent = "Please fill in all fields.";
                     return;
                 }
             }
             submitBtn.disabled = true;
-            statusEl.textContent = 'Sending RSVP...';
+            doneMsg.textContent = 'Sending RSVP...';
 
             try {
                 const res = await fetch(SCRIPT_URL, {
@@ -385,24 +394,16 @@
 
                 if (!res.ok) throw new Error('Network error');
 
-                statusEl.textContent = 'Thank you! Your RSVP has been recorded.';
+                doneMsg.textContent = 'Thank you! Your RSVP has been recorded.';
                 form.reset();
             } catch (err) {
-                statusEl.textContent = 'Something went wrong. Please try again.';
+                doneMsg.textContent = 'Something went wrong. Please try again.';
                 console.error(err);
             } finally {
                 submitBtn.disabled = false;
             }
         });
     })();
-
-
-    var form = document.getElementById("rsvpForm");
-    var doneBox = document.getElementById("done");
-    var doneMsg = document.getElementById("doneMsg");
-    var againBtn = document.getElementById("againBtn");
-    var extra = document.getElementById("extra");
-    var attending = null;
 
     var choiceBtns = Array.prototype.slice.call(form.querySelectorAll(".choice button"));
     choiceBtns.forEach(function (b) {
@@ -425,7 +426,6 @@
     clearOnInput("f-count", document.getElementById("rsvpResponse"));
     clearOnInput("f-count", document.getElementById("Diet"));
 
-
     againBtn.addEventListener("click", function () {
         form.reset();
         attending = null;
@@ -436,14 +436,5 @@
         form.style.display = "";
         form.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     });
-    form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        doneMsg.textContent = attending === "yes"
-            ? "Thank you for your reply. We will see you on 7 October 2027."
-            : "Thank you for letting us know, we will miss you.";
-        form.style.display = "none";
-        doneBox.classList.add("show");
-        doneBox.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-    });
-
+    
 })();
