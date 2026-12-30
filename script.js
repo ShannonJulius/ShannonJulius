@@ -405,6 +405,8 @@
         });
     })();
 
+    var choiceBtns = Array.prototype.slice.call(form.querySelectorAll(".choice button"));
+
     function flag(id, on) { document.getElementById(id).classList.toggle("bad", !!on); }
 
     function clearOnInput(id, input) {
