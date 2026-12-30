@@ -406,6 +406,14 @@
     })();
 
     var choiceBtns = Array.prototype.slice.call(form.querySelectorAll(".choice button"));
+    choiceBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+            attending = b.getAttribute("data-v");
+            choiceBtns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+            document.getElementById("f-att").classList.remove("bad");
+            extra.classList.toggle("on", attending === "yes");
+        });
+    });
 
     function flag(id, on) { document.getElementById(id).classList.toggle("bad", !!on); }
 
