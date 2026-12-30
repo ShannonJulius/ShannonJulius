@@ -408,6 +408,8 @@
     var choiceBtns = Array.prototype.slice.call(form.querySelectorAll(".choice button"));
     choiceBtns.forEach(function (b) {
         b.addEventListener("click", function () {
+            choiceBtns.forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+            document.getElementById("f-att").classList.remove("bad");
             extra.classList.toggle("on", rsvpInput === "yes");
         });
     });
