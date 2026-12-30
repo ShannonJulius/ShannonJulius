@@ -362,7 +362,7 @@
     (() => {
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7JEMiLL77FJqyy5rFsgJpEmA8UWB4LKxbMLtaPBhMJCiRHetaB5xo4AdeNPitidua/exec';
         const form = document.getElementById('rsvpForm');
-        const statusEl = document.getElementById('rsvp-status');
+        const statusEl = document.getElementById('doneMsg');
         const submitBtn = document.getElementById('rsvp-submit');
 
         form.addEventListener('submit', async (e) => {
