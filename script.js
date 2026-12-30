@@ -350,6 +350,8 @@
     const rsvpInput = document.getElementById('rsvpResponse');
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz7JEMiLL77FJqyy5rFsgJpEmA8UWB4LKxbMLtaPBhMJCiRHetaB5xo4AdeNPitidua/exec';
     const form = document.getElementById('rsvpForm');
+    var doneBox = document.getElementById("done");
+    const doneMsg = document.getElementById('doneMsg');
     const submitBtn = document.getElementById('rsvp-submit');
     var againBtn = document.getElementById("againBtn");
     var extra = document.getElementById("extra");
@@ -365,7 +367,7 @@
     });
 
     (() => {
-const doneMsg = document.getElementById('doneMsg');
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (form.website.value) return;
