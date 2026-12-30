@@ -948,7 +948,7 @@ footer .fd{
           </div>
         </div>
 
-        <button type="submit" id="rsvp-submit" class="send">Send our reply</button>
+        <button type="submit" id="rsvp-submit" class="send">Send your reply</button>
       </form>
 
       <div class="done" id="done" role="status" aria-live="polite">
@@ -1376,9 +1376,10 @@ choiceButtons.forEach((btn) => {
       if (form.website.value) return;
       if (!rsvpInput.value) {
 if (!rsvpInput.value) {
-  alert("Please complete all fields.");
+  statusEl.textContent = "Please fill in all fields.";
   return;
 }
+
 
 }
 
