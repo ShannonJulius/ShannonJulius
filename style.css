@@ -520,7 +520,6 @@
       text-transform: none;
       color: #fff;
       margin: clamp(2px, 1vh, 10px) 0;
-      opacity: 0;
     }
 
     .is-open .hero-amp {
