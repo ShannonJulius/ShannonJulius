@@ -242,7 +242,7 @@
             <div class="fld" id="f-mail">
               <label for="Email">Email <span class="opt">(optional)</span></label>
               <input type="email" id="Email" name="Email" autocomplete="email" inputmode="email"
-                placeholder="Only if you would like us to reply">
+                placeholder="Only if you would like us to send an email reminder">
               <p class="err">That email does not look right. Leave it blank if you would rather not share it.</p>
             </div>
 
@@ -251,7 +251,7 @@
               <div class="choice" role="group" aria-labelledby="attLabel">
                 <button type="button" data-v="yes" aria-pressed="false">Joyfully accept</button>
                 <button type="button" data-v="no" aria-pressed="false">Regretfully decline</button>
-                <input type="hidden" id="rsvpResponse" name="RSVP Response" value="" required>
+                <input type="hidden" id="rsvpResponse" name="RSVP Response" value="">
               </div>
               <p class="err">Please choose one.</p>
             </div>
@@ -260,14 +260,14 @@
               <div class="fld" id="f-count">
                 <label for="gCount">How many of you are coming?</label>
                 <input type="number" id="Number" name="Number" min="1" max="2" step="1" inputmode="numeric"
-                  placeholder="1">
+                  placeholder="1" required>
                 <p class="err">Please enter a number between 1 and 5.</p>
               </div>
 
               <div class="fld" id="f-name">
               <label for="Name">Name of Other Guest</label>
               <input type="text" id="gName" name="Other Guest" autocomplete="name"
-                placeholder="As it appears on your invitation">
+                placeholder="As it appears on your invitation" required>
               <p class="err">Please enter the name of the other guest.</p>
             </div>
 
