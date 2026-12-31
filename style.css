@@ -46,6 +46,10 @@
       text-rendering: optimizeLegibility;
     }
 
+    body.locked {
+      overflow: hidden;
+    }
+
     img {
       display: block;
       max-width: 100%;
@@ -441,6 +445,7 @@
       align-items: flex-end;
       justify-content: center;
       text-align: center;
+      overflow: hidden;
       padding: 120px var(--gut) clamp(62px, 13vh, 110px);
     }
 
@@ -1362,6 +1367,7 @@
     .closing {
       position: relative;
       height: clamp(380px, 56vh, 560px);
+      overflow: hidden;
     }
 
     .closing img {
