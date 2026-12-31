@@ -17,6 +17,130 @@
         }
     });
 
+    /* ---------- guest list gate ----------
+       Names are stored as scrambled codes, never in plain text, so the
+       guest list cannot be read out of this page. Matching is on first
+       name only and ignores case, punctuation and accents.
+       To change the list, regenerate the codes in LIST_A and LIST_B.    */
+    var SALT = "ls27-kromdraai-x9f2";
+    var LIST_A = ["bdd79747e26f065c", "8870704777b1f6a2"];
+    var LIST_B = ["9230975439c1a", "147a5d82f2cd6d"];
+    var CONTACT = "Jordan";
+
+    function norm(s) {
+        return String(s).toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z\s]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    }
+
+    function cyrb53(str) {
+        var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, ch;
+        for (i = 0; i < str.length; i++) {
+            ch = str.charCodeAt(i);
+            h1 = Math.imul(h1 ^ ch, 2654435761);
+            h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    function sha(str) {
+        if (!(window.crypto && window.crypto.subtle)) return Promise.resolve(null);
+        return window.crypto.subtle
+            .digest("SHA-256", new TextEncoder().encode(SALT + str))
+            .then(function (buf) {
+                return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+                    return ("0" + b.toString(16)).slice(-2);
+                }).join("").slice(0, 16);
+            })
+            .catch(function () { return null; });
+    }
+
+    // every word typed is a candidate, so "Lavell", "Lavell Harry",
+    // "Lavell and Shannon" and "Shannon and Lavell" all open the page
+    function onGuestList(raw) {
+        var words = norm(raw).split(" ").filter(Boolean);
+        if (!words.length) return Promise.resolve(false);
+        for (var i = 0; i < words.length; i++) {
+            if (LIST_B.indexOf(cyrb53(SALT + words[i])) !== -1) return Promise.resolve(true);
+        }
+        return Promise.all(words.map(sha)).then(function (hs) {
+            return hs.some(function (h) { return h && LIST_A.indexOf(h) !== -1; });
+        });
+    }
+
+    var KEY = "ls27-guest-ok";
+    function remembered() {
+        try { return window.localStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+    }
+    function remember() {
+        try { window.localStorage.setItem(KEY, "1"); } catch (e) { }
+    }
+
+    /* ---------- envelope ---------- */
+    var envelope = document.getElementById("envelope");
+    var enterBtn = document.getElementById("enterBtn");
+    var gate = document.getElementById("gate");
+    var gateInput = document.getElementById("gName2");
+    var gateMsg = document.getElementById("gateMsg");
+    var gateBtn = document.getElementById("gateBtn");
+    var opened = false, tries = 0;
+
+    function openInvite() {
+        if (opened) return;
+        opened = true;
+        document.body.classList.add("is-open");
+        document.body.classList.remove("locked");
+        envelope.classList.add("gone");
+        setTimeout(function () { envelope.style.display = "none"; }, 900);
+    }
+
+    document.body.classList.add("locked");
+
+    var known = remembered();
+    if (known) {
+        gate.hidden = true;
+        enterBtn.hidden = false;
+        enterBtn.style.animationDelay = "1.3s";
+    }
+    enterBtn.addEventListener("click", openInvite);
+
+    gate.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var val = gateInput.value;
+        if (!norm(val)) {
+            gateMsg.textContent = "Please enter your name.";
+            return;
+        }
+        gateBtn.disabled = true;
+        onGuestList(val).then(function (ok) {
+            gateBtn.disabled = false;
+            if (ok) {
+                remember();
+                gate.classList.remove("bad");
+                gateMsg.textContent = "";
+                openInvite();
+                return;
+            }
+            tries++;
+            gateMsg.textContent = tries >= 2
+                ? "No match, please contact " + CONTACT
+                : "No match, please try again.";
+            gate.classList.add("bad");
+            if (!reduce) {
+                gate.classList.remove("shake");
+                void gate.offsetWidth;
+                gate.classList.add("shake");
+            }
+            gateInput.select();
+        });
+    });
+
+    gateInput.addEventListener("input", function () { gate.classList.remove("bad"); });
+
     /* ---------- scroll rail ---------- */
     var rail = document.getElementById("rail");
     function railUpdate() {

@@ -25,6 +25,33 @@
     <div class="grain" aria-hidden="true"></div>
   <div class="rail" id="rail" aria-hidden="true"></div>
 
+  <!-- ENVELOPE ------------------------------------------------>
+  <div class="envelope" id="envelope">
+    <svg class="monogram" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="ring" cx="60" cy="60" r="58" />
+      <text x="38" y="73" text-anchor="middle">L</text>
+      <text class="amp" x="60" y="70" text-anchor="middle">&amp;</text>
+      <text x="82" y="73" text-anchor="middle">S</text>
+    </svg>
+    <p class="env-sub">Lavell and Shannon are getting married</p>
+
+    <!-- gate: shown until a name on the guest list is entered -->
+    <form class="gate" id="gate" autocomplete="off">
+      <label for="gName2" class="gate-label">Please enter your name to open your invitation</label>
+      <input type="text" id="gName2" class="gate-input" placeholder="Your name" autocomplete="off"
+        autocapitalize="words" spellcheck="false">
+      <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+      <button type="submit" class="enter-btn" id="gateBtn">Enter</button>
+    </form>
+
+    <!-- returning guest -->
+    <button class="enter-btn" id="enterBtn" hidden>Open invitation</button>
+
+    <noscript>
+      <p class="env-sub" style="margin-top:18px">This invitation needs JavaScript switched on in your browser.</p>
+    </noscript>
+  </div>
+
   <!-- NAV ----------------------------------------------------->
   <nav class="nav" id="nav" aria-label="Sections">
     <ul>
