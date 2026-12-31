@@ -508,7 +508,7 @@
       transform: translateY(26px);
     }
 
-    .is-open .hero-names .char {
+    .char {
       animation: charIn .85s var(--ease) forwards;
     }
 
